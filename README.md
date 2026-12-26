@@ -2,7 +2,7 @@
 
 对照录音校对访谈稿和字幕，整理疑点、研究笔记与个案总结。校对过程可离线完成，文稿和音频在本机处理。应用不提供自动语音识别。
 
-[下载安装包](https://github.com/charlieliucc/cc-transcript-assistant/releases/latest) · [更新日志](CHANGELOG.md) · [反馈问题](https://github.com/charlieliucc/cc-transcript-assistant/issues)
+[CC 科研工具箱](https://github.com/charlieliucc/cc-research-toolbox) · [下载安装包](https://github.com/charlieliucc/cc-transcript-assistant/releases/latest) · [更新日志](CHANGELOG.md) · [反馈问题](https://github.com/charlieliucc/cc-transcript-assistant/issues)
 
 ## 下载与安装
 
