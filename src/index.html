@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: transcript:; connect-src 'self' transcript:; object-src 'none'; base-uri 'none'">
+<title>CC转写校对助手</title><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-15v12m4-9v6"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h5"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 1h18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol><symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 14v7h16v-7"/></symbol><symbol id="i-sidebar" viewBox="0 0 24 24"><path d="M3 5h18v14H3Zm6 0v14m-3-9h0m0 4h0"/></symbol><symbol id="i-inspector" viewBox="0 0 24 24"><path d="M3 5h18v14H3Zm12 0v14m3-9h0m0 4h0"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M9 3h6l.5 3 2.5 1 2.5-1.5 3 5-2.5 2v3l2.5 2-3 5-2.5-1.5-2.5 1-.5 3H9l-.5-3-2.5-1L3.5 22l-3-5L3 15v-3L.5 10l3-5L6 6.5l2.5-1Z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M9.5 3h5l.7 3 2 .9 2.7-.9 2.5 4.3-2 2.2.1 2.3 1.9 2-2.5 4.3-3-.9-2 .9-.5 3h-5l-.7-3-2-.9-2.7.9L1.5 17l2-2.2-.1-2.3-1.9-2L4 6.2l3 .9 2-.9ZM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v6m0-10h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12v11H6Zm3 0V6a3 3 0 0 1 6 0v4m-3 5v2"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M8 4H4v16h16v-4M8 10l10-10 4 4-10 10-5 1ZM16 2l4 4"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2ZM7 3v6h10V3M7 21v-8h10v8M14 5v2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-5-5 5 5-5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 12h4v8H3Zm14 0h4v8h-4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3h14l-3 5 3 5H5"/></symbol></svg>
+<div class="shell hide-side is-empty">
+<nav class="library" id="fileLibrary" aria-label="项目与转写"><button id="libraryClose" class="icon-button library-dismiss" aria-label="关闭项目与转写"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="brand"><span class="brand-mark"><img src="assets/logo.svg" width="36" height="36" alt="" draggable="false"></span><div>CC转写校对助手<span>CC Transcript Assistant</span></div></div>
+  <div class="library-actions">
+    <button class="primary wide" id="new"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>新建转写</span></button>
+  </div>
+  <label class="library-search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="librarySearch" type="search" placeholder="搜索项目、个案或转写" aria-label="搜索项目、个案或转写" autocomplete="off"></label>
+  <div class="project-section-heading"><button id="projects" class="quiet" title="项目管理与备份">项目</button><button id="newProject" class="icon-button" aria-label="新建项目" title="新建项目"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+  <div id="recent" aria-label="项目与转写列表"></div>
+  <div class="library-foot">
+    <span id="librarySaveMode" class="library-save-mode">自动保存在本机</span>
+    <div class="library-links"><button id="settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>设置</span></button><button id="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>关于</span></button><button id="help" title="快捷键与使用说明" aria-label="快捷键与使用说明"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></div>
+    <div class="library-workflow"><button id="projectWorkbench">项目研究工具…</button><button id="backupManager">备份与恢复…</button></div>
+    <div class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>文本与音频，仅留在你的电脑。</span></div>
+  </div>
+</nav>
+<main>
+  <header class="topbar">
+    <button id="libraryToggle" class="icon-button" title="显示或隐藏项目与转写" aria-label="切换项目与转写列表" aria-expanded="true" aria-controls="fileLibrary"><svg class="icon" aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+    <div class="title-area"><div id="projectPath" class="project-path" hidden></div><h1 id="filename">CC转写校对助手</h1><div class="file-details"><span id="saved">你的本地校对工作台</span><button id="interviewInfo" class="study-metadata quiet" disabled>访谈信息</button><button id="convention" class="convention-button quiet" disabled>转写约定</button></div></div>
+    <button id="saveNow" title="保存校对进度 · ⌘ / Ctrl S"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>保存进度</span></button>
+    <button id="export" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span>导出文稿</span></button>
+    <span class="toolbar-divider"></span>
+    <div class="writing-actions" role="group" aria-label="写总结与笔记"><button id="openSummary" disabled title="撰写整份访谈的总结"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>写总结</span></button><div class="memo-entry"><button id="addNote" title="写笔记 · ⌘ / Ctrl Shift N"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>写笔记</span></button><button id="viewMemos" title="查看全部研究笔记" aria-label="查看全部研究笔记，0 条" aria-controls="reviewInspector">⌄</button></div></div>
+    <button id="sideToggle" class="icon-button" title="研究笔记与校对工具" aria-label="切换研究笔记与校对工具侧栏" aria-expanded="false" aria-controls="reviewInspector"><svg class="icon" aria-hidden="true"><use href="#i-inspector"/></svg></button>
+  </header>
+
+  <div class="document-toolbar" role="toolbar" aria-label="正文编辑与校对">
+    <div class="progress-group"><span class="status-dot"></span><span id="progress">每个文件，独立保存</span><button id="returnPosition" class="text-link" hidden>返回这里</button><button id="nextPending" class="pending-count" hidden title="查看待处理问题，不会自动播放音频">待处理 0</button></div>
+    <button id="exitFocus" class="text-link" hidden>退出专注</button><div class="toolbar-commands">
+      <div class="tool-group history-tools"><button id="undo" class="icon-button" aria-label="撤销" title="撤销 · Ctrl/⌘ Z"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="redo" class="icon-button" aria-label="重做" title="重做 · Ctrl/⌘ Shift Z"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
+      <div class="tool-group editing-tools"><button id="findOpen" title="查找与替换文字 · ⌘ / Ctrl F">查找替换</button><button id="languageOpen" title="预览统一用词、语气词与标点空白整理">语言规整</button></div>
+      <div class="tool-group"><button id="revisionToggle" aria-pressed="false" title="直接编辑并显示增删痕迹，可导出带修订的 Word">修订模式</button><span class="document-follow"><label class="follow-control" title="播放时，高亮对应段落，并自动滚动到该段落。"><input type="checkbox" id="followTime"> 文稿滚动播放</label><button id="resumeFollow" class="text-link" hidden>恢复跟随</button></span><button id="readingOptions" aria-haspopup="dialog" aria-expanded="false" aria-controls="readingMenu">显示设置 <span aria-hidden="true">⌄</span></button><button id="toolbarMore" class="icon-button" aria-label="更多正文操作" title="更多正文操作" aria-haspopup="menu" aria-expanded="false" aria-controls="toolbarMoreMenu">⋯</button></div>
+    </div>
+  </div>
+  <div id="readingMenu" class="document-popover reading-menu" popover="auto" role="dialog" aria-label="显示设置">
+    <div class="reading-heading">正文字号 <div class="type-controls"><button id="smaller" aria-label="缩小字号">A−</button><output id="readingFont" aria-live="polite">18</output><button id="larger" aria-label="放大字号">A＋</button></div></div>
+    <button id="focusMode" class="wide" aria-pressed="false">专注校对<small>收起辅助区域，保留音频时间轴</small></button><label class="focus-note-option"><input id="autoHideQuickMemo" type="checkbox">写完整笔记时收起快捷随手记</label>
+    <div class="reading-modes" role="group" aria-label="正文显示方式"><button id="readingPlain" aria-pressed="false">连续正文<small>整篇编辑，保留原有排版</small></button><button id="readingCards" aria-pressed="true">段落卡片<small>逐段设置说话人与音频时间</small></button></div>
+    <p class="hint">显示方式用于所有文件；字号只用于当前文件。</p>
+  </div>
+  <div id="toolbarMoreMenu" class="document-popover document-menu" popover="auto" role="menu" aria-label="更多正文操作">
+    <button id="deliveryCheck" role="menuitem">交付前检查…<small>查看剩余事项并定位正文</small></button><button id="shareCopy" role="menuitem">生成分享副本…<small>逐处预览身份信息替换</small></button><button id="compareOriginal" role="menuitem">对照原稿…<small>并排查看原文与当前正文</small></button><button id="rememberPosition" role="menuitem">记住这里<small>只记录本段位置，不改变校对状态</small></button>
+    <button id="addIssue" role="menuitem">标记所选文字的问题…<small>听不清、人名或术语需要核实</small></button>
+    <button id="speakerLabels" role="menuitem">说话人标签…<small>自定义文稿标签，预览并批量指定说话人</small></button>
+    <button id="stamp" role="menuitem">编辑本段音频时间…<small>手动输入，或使用当前播放时间</small></button>
+    <button id="addAnnotation" role="menuitem">添加转写标注…<small>记录听不清、停顿、笑声等</small></button>
+    <button id="cleanupOpen" role="menuitem">清理语气词与空白…<small>先预览，再选择需要处理的文字</small></button>
+    <div class="menu-separator review-only" role="separator"></div>
+    <button id="nextUnreviewed" class="review-only" role="menuitem">跳到下一段未校对</button>
+    <button id="verifyBlock" class="review-only" role="menuitem">将本段标为已校对</button>
+    <button id="markThrough" class="review-only" role="menuitem">将本段及之前标为已校对<small>保留待核实段落，可撤销</small></button>
+  </div>
+  <div id="workflow" hidden><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><span>为这份转写稿关联音频，边听边校对。</span><button id="workflowAudio">选择音频 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><small>也可直接编辑正文</small></div>
+  <div id="notice" role="status" hidden></div>
+  <div class="workspace">
+    <div class="document-pane">
+    <div id="documentScroll">
+      <section id="newTranscript" aria-labelledby="newTranscriptHeading" hidden>
+        <div class="new-transcript-heading"><span id="newTranscriptContext" class="eyebrow">新建转写</span><h2 id="newTranscriptHeading" tabindex="-1">导入这次要校对的内容</h2><p>选择文字稿或音频，也可以把两份文件一起拖进来。</p></div>
+        <div class="new-import-options">
+          <button id="newOpen" class="new-import-option"><span class="new-import-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><strong>导入文字稿</strong><span>已有转写文本，从这里开始校对</span><small>DOCX · TXT · SRT · VTT</small><span class="new-import-action">选择文字稿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <button id="newAudio" class="new-import-option"><span class="new-import-icon"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg></span><strong>导入音频</strong><span>边听边录入，或稍后补充文字稿</span><small>音频用于回听，不自动转写</small><span class="new-import-action">选择音频 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+        </div>
+        <p class="new-drop-hint"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg>支持拖入一份文字稿和一份音频，自动关联到同一份转写。</p>
+        <details id="newPaste" class="new-paste"><summary>粘贴文字或从空白开始</summary><form id="newTranscriptForm"><label for="newTranscriptName">转写名称<span>可稍后修改</span></label><input id="newTranscriptName" name="newName" maxlength="240" placeholder="未命名转写.txt"><label for="newTranscriptText">转写正文</label><textarea id="newTranscriptText" name="newText" placeholder="在这里粘贴转写文本，也可以留空后手动录入。"></textarea><button id="createTranscript" class="primary" type="submit">开始校对 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></form></details>
+      </section>
+      <section id="empty">
+        <div class="welcome-heading"><span class="eyebrow">从一份转写稿开始</span><h2>听清每一句，<br>留住每个细节。</h2><p>把已有转写稿，整理成准确、清晰的文字。<br><span id="welcomeSaveMode">专注聆听与修改，进度交给自动保存。</span></p></div>
+        <div class="import-card">
+          <div class="import-illustration"><span class="paper-lines"></span><span class="audio-badge"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span></div>
+          <div class="import-copy"><h3>打开你的转写文件</h3><p>从访谈、会议或课堂的文字稿继续。</p><div class="format-list"><span>DOCX</span><span>TXT</span><span>SRT</span><span>VTT</span></div></div>
+          <button class="primary" id="emptyOpen">选择文件 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="welcome-alternatives"><span>已有音频？<button id="emptyAudio" class="text-link">关联音频，手动录入</button><small>也可稍后导入文字，不自动转写</small></span></div>
+        <div class="welcome-steps"><div><span class="step-number">1</span><div><strong>导入文字</strong><small>保留原稿，安心修改</small></div></div><div><span class="step-number">2</span><div><strong>关联音频</strong><small>回听、变速、循环定位</small></div></div><div><span class="step-number">3</span><div><strong>校对与导出</strong><small>整理笔记，带走完成稿</small></div></div></div>
+        <p class="welcome-privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> 本地处理 · 无需联网 · 不自动转写音频</p>
+      </section>
+      <div id="documentContent" hidden><div class="document-heading"><h2>转写正文</h2><span id="documentStats"></span></div><div id="revisionView" hidden></div><div id="paragraphs"></div><div class="document-end"><span></span>正文结束<span></span></div></div>
+    </div>
+    <div id="readingPlayback" class="reading-playback" role="group" aria-label="正文回听控制" hidden>
+      <div class="reading-paddle reading-paddle-left" role="group" aria-label="后退与倍速">
+        <button class="reading-seek" data-reading-seek="-5" aria-label="后退 5 秒" title="后退 5 秒 · Alt / ⌥ ←" disabled><strong>−5</strong><span>后退</span></button>
+        <button class="reading-toggle" data-reading-play aria-label="播放" title="播放 / 暂停" disabled><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 20 12 9 19Z"/></svg></button>
+        <button class="reading-rate" data-reading-rate="-0.25" aria-label="降低播放速度，每次 0.25 倍" title="降低倍速 · Alt / ⌥ ↓" disabled><span>− 倍速</span><small data-reading-current>1×</small></button>
+        <button class="reading-reset" data-reading-reset aria-label="还原播放速度为 1 倍" title="还原到 1×" disabled><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+      </div>
+      <div class="reading-paddle reading-paddle-right" role="group" aria-label="前进与倍速">
+        <button class="reading-seek" data-reading-seek="5" aria-label="前进 5 秒" title="前进 5 秒 · Alt / ⌥ →" disabled><strong>+5</strong><span>前进</span></button>
+        <button class="reading-toggle" data-reading-play aria-label="播放" title="播放 / 暂停" disabled><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 20 12 9 19Z"/></svg></button>
+        <button class="reading-rate" data-reading-rate="0.25" aria-label="提高播放速度，每次 0.25 倍" title="提高倍速 · Alt / ⌥ ↑" disabled><span>+ 倍速</span><small data-reading-current>1×</small></button>
+        <button class="reading-reset" data-reading-reset aria-label="还原播放速度为 1 倍" title="还原到 1×" disabled><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+      </div>
+      <span class="reading-playback-status sr-only" data-reading-status role="status" aria-live="polite" hidden></span>
+    </div>
+    <div id="memoBarrage" class="memo-barrage" role="region" aria-label="随手记弹幕" aria-live="polite" aria-relevant="additions text" hidden></div>
+    <div class="quick-memo" role="group" aria-label="随手记">
+      <label for="quickMemoText"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>随手记</span></label>
+      <div class="quick-memo-field"><span id="quickMemoTime" title="开始记录时的播放位置" hidden></span><input id="quickMemoText" type="text" autocomplete="off" placeholder="边听边记，Enter 记录…" aria-describedby="quickMemoHelp quickMemoStatus" disabled><button id="quickMemoRecord" type="button" disabled>记录</button></div>
+      <span id="quickMemoStatus" role="status" aria-live="polite">私人笔记 · Enter 记录</span>
+      <span id="quickMemoHelp" class="sr-only">输入时音频继续播放。Enter 或点击记录保存为私人研究笔记，关联开始输入时的播放位置。手动保存模式下也会保存当前稿件进度。</span>
+    </div>
+    </div>
+    <aside class="inspector" id="reviewInspector" aria-label="研究笔记与校对工具"><div class="inspector-heading"><h2>研究与校对</h2><span id="inspectorCount">随文记录</span><button id="inspectorClose" class="icon-button" aria-label="关闭校对工具"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="tabs" role="tablist" aria-label="校对工具"><button data-tab="notes" role="tab" aria-selected="true">研究</button><button data-tab="pending" role="tab" aria-selected="false" tabindex="-1" title="查看转写标注、文字疑点与核查状态">标注核查</button><button data-tab="tools" role="tab" aria-selected="false" tabindex="-1">查找替换</button><button data-tab="history" role="tab" aria-selected="false" tabindex="-1">修改记录</button></div><div id="inspectorBody" role="tabpanel" aria-label="笔记"></div></aside>
+  </div>
+
+  <section class="player centered-player" data-has-audio="false" aria-label="音频播放与回听">
+    <div class="player-timeline">
+      <div id="clock" class="playback-time" aria-label="当前播放时间"><strong id="clockCurrent">00:00:00</strong></div>
+      <div class="wave-area"><canvas id="wave" role="slider" tabindex="-1" aria-label="音频波形，左右键定位，Shift 拖动选择循环范围" aria-describedby="waveStatus" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas><span id="waveStatus" class="sr-only">关联音频后可定位回听</span></div>
+      <div class="playback-time duration" aria-label="音频总时长"><strong id="clockDuration">00:00:00</strong></div>
+      <button id="playerCollapse" class="icon-button player-collapse" aria-expanded="true" aria-controls="playerBody" aria-label="收起播放器" title="收起播放器，仅保留进度条"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    </div>
+    <div id="playerBody" class="player-body"><div class="player-body-inner">
+    <div class="player-middle">
+      <div class="audio-entry"><span class="audio-file-icon"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg></span><div class="audio-file-info"><span id="audioName">尚未关联音频</span><div class="player-status-row"><span id="playerState" role="status" aria-live="polite">尚未关联音频</span><span id="loopBadge" hidden></span></div></div><button id="audioOpen" title="选择或更换参考音频">关联音频</button></div>
+      <div class="transport">
+        <button id="back15" aria-label="后退15秒" title="后退 15 秒">−15</button><button id="back" aria-label="后退5秒" title="后退 5 秒">−5</button><button id="play" class="play" aria-label="播放" title="播放 / 暂停 · Esc"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 20 12 9 19Z"/></svg></button><button id="forward" aria-label="前进5秒" title="前进 5 秒">＋5</button><button id="forward15" aria-label="前进15秒" title="前进 15 秒">＋15</button>
+      </div>
+      <div class="player-tools"><button id="playerOptions" class="icon-button" aria-controls="playerOptionsPane" title="播放与循环设置" aria-label="播放与循环设置" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
+    </div>
+    <div class="player-footer"><div class="speed-control"><span class="speed-label sr-only">倍速</span><button type="button" class="quiet speed-step" data-player-rate="-1" aria-label="降低播放速度，每次 0.25 倍" disabled>−0.25×</button><div id="rate" class="speed-segments" role="radiogroup" aria-label="播放倍速"><button data-speed="0.25" role="radio" aria-checked="false" tabindex="-1">0.25×</button><button data-speed="0.5" role="radio" aria-checked="false" tabindex="-1">0.5×</button><button data-speed="0.75" role="radio" aria-checked="false" tabindex="-1">0.75×</button><button data-speed="1" role="radio" aria-checked="true" tabindex="0">1×</button><button data-speed="1.25" role="radio" aria-checked="false" tabindex="-1">1.25×</button><button data-speed="1.5" role="radio" aria-checked="false" tabindex="-1">1.5×</button><button data-speed="2" role="radio" aria-checked="false" tabindex="-1">2×</button></div><button type="button" class="quiet speed-step" data-player-rate="1" aria-label="提高播放速度，每次 0.25 倍" disabled>+0.25×</button><button id="moreSpeed" class="quiet" aria-label="更多播放速度" aria-haspopup="menu" aria-controls="speedMenu" aria-expanded="false">更多</button><div id="speedMenu" class="speed-menu" popover role="menu" aria-label="播放速度"></div></div><button id="compactResume" class="quiet" title="完成修改并续播 · ⌘ / Ctrl Enter" hidden>续播</button></div>
+    </div></div>
+    <div id="playerOptionsPane" class="player-options" role="region" aria-label="播放与循环设置" hidden><div class="player-options-heading"><strong>播放与循环设置</strong><button type="button" id="playerOptionsClose" class="icon-button" aria-label="关闭播放选项"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="audio-heading"><label><input type="checkbox" id="pauseEdit"> 修改时暂停</label><label>续播回退 <input id="rewind" type="number" min="0" max="15" value="2"> 秒</label><button id="resume">完成修改并续播</button></div><div class="loop-row"><label>循环起点 <input id="loopStart" placeholder="00:00:00" aria-describedby="loopInfo"></label><label>终点 <input id="loopEnd" placeholder="00:00:10" aria-describedby="loopInfo"></label><button id="setLoop">启用循环</button><button id="clearLoop">清除循环</button><span id="loopInfo" role="status"></span></div></div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+</main>
+</div>
+<div id="dropOverlay" hidden><div><span class="drop-icon"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg></span><h2>松开以导入</h2><p>转写文本 · 音频 · 校对进度</p><small>可同时拖入一份文本和一份音频</small></div></div>
+<dialog id="modal"><form method="dialog"><div id="modalBody"></div><div class="modal-actions"><button type="button" value="cancel">取消</button><button type="submit" id="modalOK" value="ok" class="primary">确定</button></div></form></dialog><script type="module" src="app.js"></script>
+</body></html>

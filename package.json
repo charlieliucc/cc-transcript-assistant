@@ -1,0 +1,63 @@
+{
+  "name": "transcript-helper",
+  "version": "0.3.1",
+  "private": true,
+  "license": "MIT",
+  "description": "CC转写校对助手 · 本地音频与文稿校对",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:icons": "node scripts/build-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/start.mjs",
+    "check": "node --check src/app.js && node --check electron/main.cjs && npm run build",
+    "pack": "npm run build && electron-builder --dir",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "pack:local": "npm run build && node scripts/pack.mjs"
+  },
+  "dependencies": {
+    "diff": "^8.0.2",
+    "docx": "^9.5.1",
+    "mammoth": "^1.10.0"
+  },
+  "devDependencies": {
+    "electron": "^44.9.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.55.0"
+  },
+  "build": {
+    "appId": "cc.charlieliu.transcripthelper",
+    "productName": "CC转写校对助手",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "assets/**",
+      "src/*.mjs",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "CC-Transcript-Assistant-${version}-macOS-arm64.dmg"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "buildVersion": "0.3.1.1",
+    "directories": {
+      "output": "release"
+    },
+    "nsis": {
+      "artifactName": "CC-Transcript-Assistant-${version}-Windows-x64.exe"
+    }
+  },
+  "author": "Charlieliucc",
+  "repository": "github:charlieliucc/cc-transcript-assistant"
+}

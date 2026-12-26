@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+artifacts/
+.DS_Store
+
+.local-data/
+tests/
+*.zip
+*.tcheck
+*.wav
+*.mp3
+*.docx
+*.srt
+*.vtt
+.env*

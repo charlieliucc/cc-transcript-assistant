@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" fill="none">
+  <title>CC转写校对助手</title>
+  <desc>蓝色圆角方形上的声波与校对勾。</desc>
+  <defs>
+    <linearGradient id="blue" x1="20" y1="0" x2="102" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55A1F2"/>
+      <stop offset=".5" stop-color="#357BE5"/>
+      <stop offset="1" stop-color="#265DD0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity=".25"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#blue)"/>
+  <rect x=".5" y=".5" width="127" height="127" rx="28.5" stroke="url(#edge)"/>
+  <g stroke="white" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 55V73M42 39V89M57 47V81"/>
+    <path d="M73 66L85 78L105 50"/>
+  </g>
+</svg>

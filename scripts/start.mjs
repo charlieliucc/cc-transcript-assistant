@@ -1,0 +1,2 @@
+import {spawn} from 'node:child_process';import path from 'node:path';import {electronPath} from './runtime.mjs';
+const binary=electronPath();console.log('Electron runtime:',binary);const child=spawn(binary,['.'],{stdio:'inherit',env:{...process.env,TRANSCRIPT_DATA_DIR:process.env.TRANSCRIPT_DATA_DIR||path.resolve('.local-data/dev'),ELECTRON_RUN_AS_NODE:undefined}});child.on('exit',code=>process.exit(code||0));child.on('error',e=>{console.error(e);process.exit(1);});

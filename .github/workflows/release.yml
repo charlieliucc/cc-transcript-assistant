@@ -1,0 +1,57 @@
+name: Publish desktop installers
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            target: --mac dmg --arm64
+            ext: dmg
+          - os: windows-latest
+            target: --win nsis --x64
+            ext: exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npx electron-builder ${{ matrix.target }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ext }}
+          path: release/CC-Transcript-Assistant-*.${{ matrix.ext }}
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: installers
+      - working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "v$(node -p "require('../package.json').version")" = "$GITHUB_REF_NAME"
+          sha256sum *.dmg *.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" *.dmg *.exe SHA256SUMS.txt \
+            --verify-tag --title "CC转写校对助手 · CC Transcript Assistant $GITHUB_REF_NAME" \
+            --notes-file ../release-notes.md
